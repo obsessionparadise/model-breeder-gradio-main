@@ -1,0 +1,7 @@
+# Normalize line endings per file type. CRLF is REQUIRED for batch files: cmd.exe
+# mis-parses labels and multi-line blocks in LF-only .bat files.
+* text=auto
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.sh text eol=lf
+*.py text eol=lf

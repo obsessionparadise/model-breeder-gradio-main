@@ -1,0 +1,53 @@
+# Model weights and generated output — these are large binary files that
+# don't belong in git history. The folder tree itself (with a README
+# placeholder in each leaf folder) IS tracked; only real content is
+# ignored. Directories must be un-ignored before files inside them can be
+# (a classic gitignore gotcha) — hence negating the dirs first, then the
+# READMEs at any depth.
+model_breeder_data/input/**
+model_breeder_data/output/**
+!model_breeder_data/input/
+!model_breeder_data/input/*/
+!model_breeder_data/output/
+!model_breeder_data/output/*/
+!model_breeder_data/**/README.md
+
+# Common model file extensions, in case a custom MODEL_BREEDER_DIR
+# still lives inside the repo folder
+*.safetensors
+*.ckpt
+*.pt
+*.bin
+*.gguf
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+env/
+*.egg-info/
+
+# webui.sh/webui.bat's dependency-change marker — normally lands inside
+# venv/ (already ignored above), but also at the repo root if launched
+# with --skip-venv/USE_VENV=0. Either way it's a local cache file that
+# gets regenerated automatically, not something to track.
+.requirements_hash
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Gradio
+gradio_cached_examples/
+
+# Runtime state
+logs/
+model_breeder_data/logs/
+.mb_*
+*.partial
+
+# Gradio preview cache (regenerated)
+model_breeder_data/cache/

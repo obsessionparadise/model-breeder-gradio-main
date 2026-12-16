@@ -1,0 +1,26 @@
+# Model Breeder — Gradio Edition — dependencies
+#
+# You normally never touch this file: webui.bat / launcher.py install it for you,
+# and on NVIDIA machines they install the CUDA build of PyTorch FIRST (a plain
+# `pip install torch` on Windows gives a CPU-only build).
+#
+# Doing it by hand with an NVIDIA GPU:
+#   pip install torch --index-url https://download.pytorch.org/whl/cu128
+#   pip install -r requirements.txt
+#
+# Z-Image Turbo, Krea 2 and Anima need very recent diffusers/transformers. If the
+# Image Generator says a pipeline class is missing:  pip install -U diffusers transformers
+# If a brand-new transformers major release ever breaks loading:  pip install "transformers<5"
+
+torch>=2.1
+numpy>=1.26
+diffusers>=0.40.0
+transformers>=4.50.0
+accelerate>=0.30.0
+safetensors>=0.4.3
+omegaconf>=2.3.0
+gradio>=6.32,<6.40
+Pillow>=10.0.0
+torchsde>=0.2.6
+psutil>=5.9.0
+huggingface_hub>=0.20.0
