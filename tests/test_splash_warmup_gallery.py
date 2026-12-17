@@ -141,9 +141,9 @@ class SplashTests(unittest.TestCase):
 
     def test_app_passes_head_and_starts_warmup(self):
         src = (ROOT / 'app.py').read_text(encoding='utf-8')
-        self.assertIn('head=settings.head_html() + security.head_html() + dialogs.head_html(str(DATA_DIR)) + i18n.head_html() + splash.head_html()', src)
+        self.assertIn('head=settings.head_html() + security.head_html() + dialogs.head_html(str(DATA_DIR)) + updater.head_html() + i18n.head_html() + splash.head_html()', src)
         self.assertIn('warmup.start_thread(', src)
-        self.assertLess(src.index('warmup.start_thread('), src.index('head=settings.head_html() + security.head_html() + dialogs.head_html(str(DATA_DIR)) + i18n.head_html() + splash.head_html()'))
+        self.assertLess(src.index('warmup.start_thread('), src.index('head=settings.head_html() + security.head_html() + dialogs.head_html(str(DATA_DIR)) + updater.head_html() + i18n.head_html() + splash.head_html()'))
 
 
 class GalleryTests(unittest.TestCase):

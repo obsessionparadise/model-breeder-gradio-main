@@ -16,6 +16,7 @@ from typing import Callable, Optional
 
 import dialogs
 
+API_BASE = 'https://api.github.com'                              # (tests point this at a local fake)
 UPDATE_REPO = 'obsessionparadise/model-breeder-gradio-main'     # owner/name of the GitHub repository that publishes releases
 CACHE_SECONDS = 600                                             # GitHub allows 60 anonymous calls an hour; don't waste them
 _SAFE_PREFIXES = ('https://github.com/', 'https://api.github.com/')
@@ -79,7 +80,7 @@ def check(current: str = dialogs.APP_VERSION, repo: str = UPDATE_REPO,
     if use_cache and hit and now - hit[0] < CACHE_SECONDS:
         return hit[1]
     try:
-        code, data = fetch(f'https://api.github.com/repos/{repo}/releases?per_page=15')
+        code, data = fetch(f'{API_BASE}/repos/{repo}/releases?per_page=15')
     except Exception:
         return {'status': 'error', 'reason': 'offline', 'current': current}      # not cached: retry on the next press
     if code in (403, 429):
@@ -95,7 +96,7 @@ def check(current: str = dialogs.APP_VERSION, repo: str = UPDATE_REPO,
         else:
             tag = str(rel.get('tag_name', ''))
             out = {'status': 'update' if is_newer(tag, current) else 'current', 'current': current,
-                   'latest': tag.lstrip('vV'), 'name': str(rel.get('name') or tag)[:120], 'notes': str(rel.get('body') or '')[:1200],
+                   'latest': tag.lstrip('vV'), 'tag': tag, 'name': str(rel.get('name') or tag)[:120], 'notes': str(rel.get('body') or '')[:1200],
                    'page': _safe_url(rel.get('html_url')), 'download': _download_url(rel),
                    'prerelease': bool(rel.get('prerelease')), 'published': str(rel.get('published_at') or '')[:10]}
     _cache[(repo, current)] = (now, out)

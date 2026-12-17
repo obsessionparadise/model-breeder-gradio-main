@@ -104,7 +104,7 @@ class RouteAndUiTests(unittest.TestCase):
 
     def test_about_has_update_section_and_app_installs_route_after_lock(self):
         p = dialogs.about_payload()
-        for k in ('h', 'check', 'checking', 'current', 'available', 'download', 'notes', 'how', 'offline', 'rate', 'none'):
+        for k in ('h', 'check', 'checking', 'current', 'available', 'now', 'download', 'notes', 'how', 'offline', 'rate', 'none'):
             self.assertIn(k, p['u'])
         with open('app.py', encoding='utf-8') as f:
             src = f.read()

@@ -75,6 +75,7 @@ import engine
 import guards
 import security
 import dialogs
+import updater
 import updates
 import i18n
 from typing import Optional
@@ -2779,11 +2780,13 @@ def main():
     if removed:
         print(f'Cleaned up {removed} leftover temp file(s) from an interrupted earlier run.')
 
+    updater.configure(Path(__file__).resolve().parent, busy=lambda: guards.JOB_LOCK.busy, exit_fn=_terminate_process, in_colab=in_colab)
     demo = build_app()
     warmup.start_thread(log=logger.info)     # background: import diffusers etc. while the splash is showing
     demo.queue(default_concurrency_limit=4).launch(
-        head=settings.head_html() + security.head_html() + dialogs.head_html(str(DATA_DIR)) + i18n.head_html() + splash.head_html(),
-        app_kwargs={'middleware': [Middleware(security.LockGate, lock=LOCK), Middleware(updates.UpdateRoute)]},
+        head=settings.head_html() + security.head_html() + dialogs.head_html(str(DATA_DIR)) + updater.head_html() + i18n.head_html() + splash.head_html(),
+        app_kwargs={'middleware': [Middleware(security.LockGate, lock=LOCK), Middleware(updates.UpdateRoute),
+                                Middleware(updater.UpdaterRoutes, updater=updater.UPDATER, allowed=quit_allowed)]},
         share=args.share or in_colab,
         server_name=server_name,
         server_port=args.port,          # None -> Gradio picks the first free port from 7860

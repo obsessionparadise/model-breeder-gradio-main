@@ -56,3 +56,15 @@ class NumberBoxGuardTests(unittest.TestCase):
         html = settings.head_html()
         self.assertIn('never leave them blank, out of range or off-step', html)
         self.assertIn("addEventListener('blur'", html)
+
+
+class AccentOverrideTests(unittest.TestCase):
+    def test_accent_override_reaches_every_level_and_the_gradio_palette(self):
+        html = settings.head_html()
+        for needle in ('.gradio-container .contain', 'html.dark body .gradio-container .contain', '--primary-', '--slider-color',
+                       '--checkbox-background-color-selected', '!important'):
+            self.assertIn(needle, html)
+
+    def test_no_hard_coded_indigo_shadows_left_in_theme(self):
+        import theme
+        self.assertNotIn('rgba(79,70,229', theme.CSS)

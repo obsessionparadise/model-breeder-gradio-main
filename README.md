@@ -490,7 +490,7 @@ off the lock needs the current secret. Wrong guesses cause longer and longer wai
   `i18n_data.txt` (one English text per line, then the ten translations, separated by ` ¦ `; `{}` marks a value).
 - **About (?)** in the header opens a card with version, features, tips and your system (Python, GPU, PyTorch, workspace). Name,
   version and credit are constants at the top of `dialogs.py`.
-- **Check for updates** (in About): press the button and the app asks GitHub Releases whether a newer version exists. If so it shows the version, the release notes and a **Download update** button (the release's zip). Nothing is checked unless you press it, and nothing is installed for you: extract the zip over your folder; `model_breeder_data` (your models and settings) is kept.
+- **Check for updates / Update now** (in About): press the button and the app asks GitHub Releases whether a newer version exists. If so it shows the notes and an **Update now** button. That opens a full-screen *Updating* window with live, measured progress: bytes downloaded with speed and time left, every file checked (checksum and syntax), a backup of the files it will replace, the files written one by one, a live `pip` log if `requirements.txt` changed, and finally **Restart now** (the page reloads itself when the new version is up). Your models, settings and `webui-user.*` are never touched; a failed update puts the old files back. Nothing is checked or downloaded unless you press the button; the *Download zip* button is still there for a manual update. Not available when the app is reachable from other machines without a login, and not auto-restarted on Colab.
 - **Quit app** and file deletion use an in-app confirmation dialog (Esc cancels) instead of the browser's own pop-up.
 - **Library → Delete files** removes models, LoRAs, VAEs, merges, quantized files or images from the workspace after a confirmation
   that lists them. Only files directly inside the workspace folders can be deleted (no sub-folders, links or README), and not while a job runs.
@@ -537,4 +537,4 @@ each under its own licence. Stable Diffusion and other model names belong to the
 1. Raise `APP_VERSION` in `dialogs.py` (for example `'2.1'`) and add the changes to `CHANGELOG.md`.
 2. On GitHub: Releases → Draft a new release → tag it with the same number (`v2.1`), paste the notes, optionally attach your own zip
    (otherwise GitHub's automatic source zip is offered), and publish. Pre-releases are included in the check.
-3. Users who press **Check for updates** in About now see the new version. The repository checked is `UPDATE_REPO` in `updates.py`.
+3. Users who press **Check for updates** in About now see the new version and can install it with **Update now**. The release zip must contain `app.py`, `dialogs.py`, `updates.py` and `requirements.txt` (GitHub's automatic source zip does). The repository checked is `UPDATE_REPO` in `updates.py`.

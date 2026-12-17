@@ -129,16 +129,33 @@ _JS = r"""
     var tok=function(dark){
       return '--mb-accent:'+a+';--mb-accent-2:color-mix(in srgb,'+a+' 70%,white);--mb-accent-hover:color-mix(in srgb,'+a+' '+(dark?'80%,white':'85%,black')+');'
         +'--mb-accent-soft:'+(dark?'color-mix(in srgb,'+a+' 20%,transparent)':'color-mix(in srgb,'+a+' 11%,white)')+';'
-        +'--mb-accent-text:color-mix(in srgb,'+a+' '+(dark?'55%,white':'78%,black')+');';
+        +'--mb-accent-text:color-mix(in srgb,'+a+' '+(dark?'55%,white':'78%,black')+');'
+        +'--color-accent:'+a+';--color-accent-soft:var(--mb-accent-soft);--slider-color:'+a+';--loader-color:'+a+';--border-color-accent:'+a+';'
+        +'--checkbox-background-color-selected:'+a+';--checkbox-border-color-selected:'+a+';--checkbox-border-color-focus:'+a+';'
+        +'--checkbox-border-color-hover:'+a+';--checkbox-background-color-hover:var(--mb-accent-soft);--checkbox-background-color-focus:var(--mb-accent-soft);'
+        +'--input-border-color-focus:'+a+';--button-primary-background-fill:'+a+';--button-primary-background-fill-hover:var(--mb-accent-hover);'
+        +'--link-text-color:var(--mb-accent-text);--link-text-color-hover:var(--mb-accent-hover);--link-text-color-active:var(--mb-accent-hover);--link-text-color-visited:var(--mb-accent-text);'
+        +accentScale(a);
     };
+    // Gradio's own palette (used by components that read --primary-NNN directly, e.g. the colour picker's buttons).
+    function accentScale(a){
+      var m={50:'8% ,white',100:'16%,white',200:'32%,white',300:'52%,white',400:'76%,white',500:'100%,white',600:'88%,black',700:'72%,black',800:'56%,black',900:'42%,black',950:'30%,black'};
+      return Object.keys(m).map(function(k){ var q=m[k].replace(/\s/g,'').split(','); return '--primary-'+k+':color-mix(in srgb,'+a+' '+q[0]+','+q[1]+');'; }).join('');
+    }
     var common='--mb-radius:'+sh[0]+'px;--mb-radius-sm:'+sh[1]+'px;--input-radius:'+sh[2]+'px;'
       +'--button-large-radius:'+sh[3]+'px;--button-small-radius:'+sh[3]+'px;'
       +'--text-md:'+tx[1]+';--input-text-size:'+tx[1]+';'
       +'--block-title-text-size:calc('+tx[1]+' - 1px);--block-info-text-size:calc('+tx[1]+' - 2px);'
       +'--text-sm:calc('+tx[1]+' - 2px);--text-xs:calc('+tx[1]+' - 3px);--text-lg:calc('+tx[1]+' + 2px);';
     if(FONT[s.font]) common+='--font:'+FONT[s.font]+';--font-mono:'+FONT.Monospace+';';
-    o.push('html body .gradio-container{'+tok(false)+common+'}');
-    o.push('html body.dark .gradio-container,html.dark body .gradio-container{'+tok(true)+'}');
+    // Gradio re-scopes the theme CSS under ".gradio-container-X .contain", which re-declares every --mb-* token on that inner
+    // element. So the overrides go on all of those levels (plus html/body, for dialogs that live outside the container) and are
+    // !important, otherwise the colour would change only around the edges of the app.
+    var imp=function(t){ return t.replace(/;\s*$/,'').split(';').map(function(d){ return d+' !important'; }).join(';')+';'; };
+    var LIGHT='html,html body,html body .gradio-container,html body .gradio-container .contain';
+    var DARK='html.dark,html.dark body,body.dark,html.dark body .gradio-container,html.dark body .gradio-container .contain,body.dark .gradio-container,body.dark .gradio-container .contain';
+    o.push(LIGHT+'{'+imp(tok(false)+common)+'}');
+    o.push(DARK+'{'+imp(tok(true))+'}');
     o.push('html body .gradio-container{max-width:'+WIDTH[s.width]+'!important;'+(tx[0]!==1?'font-size:'+(tx[0]*100)+'%;':'')+'}');
     if(FONT[s.font]) o.push('html body,html body .gradio-container,html body .gradio-container button,html body .gradio-container input,html body .gradio-container textarea{font-family:'+FONT[s.font]+'}');
     HDR.forEach(function(h){

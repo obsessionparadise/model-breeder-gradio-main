@@ -189,7 +189,7 @@ label > span, .block > label > span, span[data-testid="block-info"] { font-weigh
   min-width: 0 !important; box-shadow: none !important; }
 .mb-brand { display: flex; align-items: center; gap: 12px; }
 .mb-logo { width: 38px; height: 38px; border-radius: 11px; display: grid; place-items: center; color: #fff;
-  background: linear-gradient(135deg, var(--mb-accent-2), var(--mb-accent)); box-shadow: 0 4px 12px -2px rgba(79,70,229,.45); }
+  background: linear-gradient(135deg, var(--mb-accent-2), var(--mb-accent)); box-shadow: 0 4px 12px -2px color-mix(in srgb, var(--mb-accent) 45%, transparent); }
 .mb-brand-name { font-size: 16px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; color: var(--mb-text); }
 .mb-brand-sub { font-size: 12px; color: var(--mb-text-3); line-height: 1.3; }
 .mb-chips { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
@@ -255,9 +255,9 @@ button { transition: transform .15s var(--mb-ease), box-shadow .2s var(--mb-ease
   border-color .18s var(--mb-ease), opacity .18s var(--mb-ease) !important; }
 button.primary { background: linear-gradient(180deg, var(--mb-accent-2), var(--mb-accent)) !important; color: #fff !important;
   border: none !important; font-weight: 650 !important; font-size: 14.5px !important; height: 46px; letter-spacing: -0.005em;
-  box-shadow: 0 1px 0 rgba(255,255,255,.18) inset, 0 6px 16px -6px rgba(79,70,229,.6) !important; }
+  box-shadow: 0 1px 0 rgba(255,255,255,.18) inset, 0 6px 16px -6px color-mix(in srgb, var(--mb-accent) 60%, transparent) !important; }
 button.primary:hover:not(:disabled) { transform: translateY(-1px); filter: brightness(1.06);
-  box-shadow: 0 1px 0 rgba(255,255,255,.22) inset, 0 10px 22px -8px rgba(79,70,229,.7) !important; }
+  box-shadow: 0 1px 0 rgba(255,255,255,.22) inset, 0 10px 22px -8px color-mix(in srgb, var(--mb-accent) 70%, transparent) !important; }
 button.primary:active:not(:disabled) { transform: translateY(0) scale(.985); }
 button.primary:disabled { opacity: .5; box-shadow: none !important; cursor: not-allowed; filter: saturate(.6); }
 button.secondary { background: var(--mb-surface) !important; border: 1px solid var(--mb-border-strong) !important;
@@ -486,7 +486,7 @@ ul.option-list li:hover { padding-left: 14px; }
    animate the body inside it.) Inline notices rise in and give one soft pulse so they are noticed. */
 @keyframes mbToastIn { 0% { opacity: 0; transform: translateX(44px) scale(.95); } 55% { opacity: 1; transform: translateX(-5px) scale(1.01); }
                        100% { opacity: 1; transform: none; } }
-@keyframes mbPulse { 0% { box-shadow: 0 0 0 0 var(--mb-pulse, rgba(79,70,229,.35)); } 100% { box-shadow: 0 0 0 12px transparent; } }
+@keyframes mbPulse { 0% { box-shadow: 0 0 0 0 var(--mb-pulse, color-mix(in srgb, var(--mb-accent) 35%, transparent)); } 100% { box-shadow: 0 0 0 12px transparent; } }
 .toast-body { animation: mbToastIn .42s cubic-bezier(.2,.8,.3,1) both;
   border-left: 3px solid var(--toast-color, var(--mb-accent)) !important;
   transition: transform .16s var(--mb-ease), box-shadow .16s var(--mb-ease) !important; }

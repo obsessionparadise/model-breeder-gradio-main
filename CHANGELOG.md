@@ -8,7 +8,8 @@
 - Settings: theme, accent, shape, text size, font, width, header items, animations, 11 languages.
 - App lock: passcode, password or numpad pattern (Settings → Security).
 - About (?) card, in-app confirmation dialogs, animated toasts and notices, right-click disabled.
-- About → Updates: manual "Check for updates" against the GitHub Releases of this repository, with release notes and a download button.
+- About → Updates: manual "Check for updates" against the GitHub Releases of this repository, with release notes, **Update now** (live in-app updater: download, verify, backup, install, libraries, restart) and a plain zip download.
+- Accent colour now reaches every component (Gradio re-scoped the theme tokens, so many parts stayed indigo).
 - Full code audit (see AUDIT.md) and 360+ self-tests.
 
 Known limits: see the README section "Known limits".

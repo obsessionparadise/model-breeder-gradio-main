@@ -51,3 +51,6 @@ model_breeder_data/logs/
 
 # Gradio preview cache (regenerated)
 model_breeder_data/cache/
+
+# Updater work folder (downloads and backups)
+.update/

@@ -211,10 +211,14 @@ DIALOG_JS = r"""
           var h='';
           if(d.notes){ h+='<div class="mb-upd-notes mb-upd-fresh" data-no-i18n="1"></div>'; }
           h+='<div class="mb-upd-actions mb-upd-fresh">';
-          if(safeUrl(d.download)) h+='<a class="mb-modal-btn primary" id="mb-upd-dl" target="_blank" rel="noopener noreferrer">'+esc(U.download)+'</a>';
+          h+='<button type="button" class="mb-modal-btn primary" id="mb-upd-now">'+esc(U.now)+'</button>';
+          if(safeUrl(d.download)) h+='<a class="mb-modal-btn" id="mb-upd-dl" target="_blank" rel="noopener noreferrer">'+esc(U.download)+'</a>';
           if(safeUrl(d.page)) h+='<a class="mb-modal-btn" id="mb-upd-pg" target="_blank" rel="noopener noreferrer">'+esc(U.notes)+'</a>';
           h+='</div><div class="mb-about-foot">'+esc(U.how)+'</div>';
           out.innerHTML=h;
+          var nowb=document.getElementById('mb-upd-now');
+          if(nowb) nowb.addEventListener('click',function(){
+            if(window.mbUpdater){ document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true})); window.mbUpdater.start({from:d.current,to:d.latest}); } });
           var dl=document.getElementById('mb-upd-dl'); if(dl) dl.href=safeUrl(d.download);
           var pg=document.getElementById('mb-upd-pg'); if(pg) pg.href=safeUrl(d.page);
           var nb=out.querySelector('.mb-upd-notes'); if(nb) nb.textContent=d.notes;
@@ -278,8 +282,8 @@ def about_payload(data_dir: str = '') -> dict:
         'u': {'h': 'Updates', 'check': 'Check for updates', 'again': 'Check again', 'checking': 'Checking…',
               'hint': 'Only runs when you press the button. Nothing is sent except a normal request to GitHub.',
               'current': "You're up to date (v{}).", 'available': 'Version {} is available.', 'none': 'No releases have been published yet.',
-              'download': 'Download update', 'notes': 'Release notes',
-              'how': 'Extract the zip over your Model Breeder folder. Your models and settings stay in place.',
+              'now': 'Update now', 'download': 'Download zip', 'notes': 'Release notes',
+              'how': 'Update now installs it for you and keeps your models and settings. Or download the zip and extract it over your folder yourself.',
               'offline': "Couldn't reach GitHub. Check your internet connection.",
               'rate': 'GitHub is limiting requests right now. Try again in a few minutes.'},
     }

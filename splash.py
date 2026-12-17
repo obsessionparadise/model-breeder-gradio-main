@@ -26,13 +26,13 @@ HARD_CAP_MS = 10000          # never longer than this, whatever happens
 FADE_OUT_MS = 1100
 
 _CSS = """
-#mb-splash{--sp-bg:#F4F5F8;--sp-text:#0F1424;--sp-text2:#59617A;--sp-acc:#4F46E5;--sp-acc2:#8B7BFF;--sp-track:rgba(79,70,229,.14);
+#mb-splash{--sp-bg:#F4F5F8;--sp-text:#0F1424;--sp-text2:#59617A;--sp-acc:var(--mb-accent,#4F46E5);--sp-acc2:var(--mb-accent-2,#8B7BFF);--sp-track:color-mix(in srgb,var(--mb-accent,#4F46E5) 14%,transparent);
   position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;overflow:hidden;background:var(--sp-bg);
   color:var(--sp-text);font-family:Inter,"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,sans-serif;
   opacity:1;transition:opacity __FADE__ms cubic-bezier(.4,0,.2,1)}
-@media (prefers-color-scheme:dark){#mb-splash{--sp-bg:#0B0D13;--sp-text:#EEF0F6;--sp-text2:#9AA3BC;--sp-acc:#6366F1;--sp-track:rgba(139,123,255,.18)}}
-html.dark #mb-splash{--sp-bg:#0B0D13;--sp-text:#EEF0F6;--sp-text2:#9AA3BC;--sp-acc:#6366F1;--sp-track:rgba(139,123,255,.18)}
-html.light #mb-splash{--sp-bg:#F4F5F8;--sp-text:#0F1424;--sp-text2:#59617A;--sp-acc:#4F46E5;--sp-track:rgba(79,70,229,.14)}
+@media (prefers-color-scheme:dark){#mb-splash{--sp-bg:#0B0D13;--sp-text:#EEF0F6;--sp-text2:#9AA3BC;--sp-acc:var(--mb-accent,#6366F1);--sp-track:color-mix(in srgb,var(--mb-accent-2,#8B7BFF) 18%,transparent)}}
+html.dark #mb-splash{--sp-bg:#0B0D13;--sp-text:#EEF0F6;--sp-text2:#9AA3BC;--sp-acc:var(--mb-accent,#6366F1);--sp-track:color-mix(in srgb,var(--mb-accent-2,#8B7BFF) 18%,transparent)}
+html.light #mb-splash{--sp-bg:#F4F5F8;--sp-text:#0F1424;--sp-text2:#59617A;--sp-acc:var(--mb-accent,#4F46E5);--sp-track:color-mix(in srgb,var(--mb-accent,#4F46E5) 14%,transparent)}
 html.mb-splashing{overflow:hidden!important}
 #mb-splash .sp-glow{position:absolute;width:62vmax;height:62vmax;border-radius:50%;pointer-events:none;
   background:radial-gradient(circle,var(--sp-acc) 0%,transparent 62%);opacity:.16;will-change:transform}
