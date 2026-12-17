@@ -2,7 +2,6 @@
 
 <p align="center">
   <a href="LICENSE"><img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-6d5efc"></a>
-  <a href="https://github.com/YOUR_USERNAME/model-breeder/actions/workflows/tests.yml"><img alt="tests" src="https://github.com/YOUR_USERNAME/model-breeder/actions/workflows/tests.yml/badge.svg"></a>
   <img alt="python 3.11+" src="https://img.shields.io/badge/python-3.11%2B-3776ab">
   <img alt="status: beta" src="https://img.shields.io/badge/status-beta-f5a524">
   <img alt="visitors" src="https://api.visitorbadge.io/api/visitors?path=YOUR_USERNAME%2Fmodel-breeder&label=visitors&countColor=%236d5efc&style=flat">
