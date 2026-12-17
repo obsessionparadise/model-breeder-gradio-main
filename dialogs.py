@@ -20,7 +20,7 @@ import platform
 
 APP_NAME = 'Model Breeder'
 APP_EDITION = 'Gradio Edition'
-APP_VERSION = '2.0'
+APP_VERSION = '2.1'
 APP_CREDIT = 'ParadiseLAB'          # shown in the About window; change here if you ship it under another name
 APP_TAGLINE = 'Merge · Bake · Generate'
 

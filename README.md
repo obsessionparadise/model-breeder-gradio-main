@@ -9,7 +9,7 @@
 
 <p align="center">
   <a href="../../archive/refs/heads/main.zip"><img alt="Download ZIP" src="https://img.shields.io/badge/%E2%AC%87%20Download%20ZIP-latest%20version-6d5efc?style=for-the-badge"></a>
-  <a href="../../releases/latest"><img alt="Releases" src="https://img.shields.io/badge/Releases-v2.0%20beta-f5a524?style=for-the-badge"></a>
+  <a href="../../releases/latest"><img alt="Releases" src="https://img.shields.io/badge/Releases-v2.1%20beta-f5a524?style=for-the-badge"></a>
 </p>
 
 Merge Stable Diffusion checkpoints, bake LoRAs and VAEs, inspect recipe metadata and
@@ -534,7 +534,7 @@ each under its own licence. Stable Diffusion and other model names belong to the
 
 ## For maintainers: publishing an update
 
-1. Raise `APP_VERSION` in `dialogs.py` (for example `'2.1'`) and add the changes to `CHANGELOG.md`.
-2. On GitHub: Releases → Draft a new release → tag it with the same number (`v2.1`), paste the notes, optionally attach your own zip
+1. Raise `APP_VERSION` in `dialogs.py` (for example `'2.2'`) and add the changes to `CHANGELOG.md`.
+2. On GitHub: Releases → Draft a new release → tag it with the same number (`v2.2`), paste the notes, optionally attach your own zip
    (otherwise GitHub's automatic source zip is offered), and publish. Pre-releases are included in the check.
 3. Users who press **Check for updates** in About now see the new version and can install it with **Update now**. The release zip must contain `app.py`, `dialogs.py`, `updates.py` and `requirements.txt` (GitHub's automatic source zip does). The repository checked is `UPDATE_REPO` in `updates.py`.
