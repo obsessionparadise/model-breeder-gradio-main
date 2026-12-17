@@ -1,9 +1,55 @@
 # 🧬 Model Breeder — Gradio Edition
 
+<p align="center">
+  <a href="LICENSE"><img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-6d5efc"></a>
+  <a href="https://github.com/YOUR_USERNAME/model-breeder/actions/workflows/tests.yml"><img alt="tests" src="https://github.com/YOUR_USERNAME/model-breeder/actions/workflows/tests.yml/badge.svg"></a>
+  <img alt="python 3.11+" src="https://img.shields.io/badge/python-3.11%2B-3776ab">
+  <img alt="status: beta" src="https://img.shields.io/badge/status-beta-f5a524">
+  <img alt="visitors" src="https://api.visitorbadge.io/api/visitors?path=YOUR_USERNAME%2Fmodel-breeder&label=visitors&countColor=%236d5efc&style=flat">
+</p>
+
 Merge Stable Diffusion checkpoints, bake LoRAs and VAEs, inspect recipe metadata and
 generate images — from a local web UI. Streaming, NaN-safe, OOM-guarded and cancellable.
 Works with SD1.5, SDXL, Z-Image Turbo, Krea 2 and (experimentally) Anima. Runs on
 **Windows (primary target)**, Linux/macOS and Google Colab.
+
+## Screenshots
+
+> Dark theme shown (the app follows your system setting; a light theme and several accent colours are built in).
+
+### Merge — checkpoints
+![Merge checkpoints](docs/screenshots/01-merge-checkpoints.png)
+Pick Model A and B, choose one of eight merge methods and the strength. Controls that don't apply to the chosen method are hidden. The right column keeps the Merge button, activity log and health report in view.
+
+### Merge — bake LoRAs
+![Bake LoRAs](docs/screenshots/02-merge-lora.png)
+Bake up to four LoRAs into a base checkpoint, each with its own weight (negative weights subtract a style). The number box and slider stay in sync and the box can never be left empty or out of range.
+
+### Generate
+![Generate](docs/screenshots/03-generate.png)
+Load a checkpoint or a Hugging Face repo, write a prompt and preview images as they form. Speed and low-VRAM modes help smaller GPUs.
+
+### Quantize
+![Quantize](docs/screenshots/04-quantize.png)
+Shrink large models to BF16, FP8, NVFP4, INT4 or INT8, with notes for each mode, an error report and one-click restore.
+
+### Library
+![Library](docs/screenshots/05-library.png)
+Drag in files and they are sorted automatically. Everything in your workspace is listed with sizes, and you can inspect a file's recipe or delete files after a confirmation.
+
+### Settings
+![Settings](docs/screenshots/06-settings.png)
+Theme, accent colour, corner style, text size, language, which header items show, animations, and the optional app lock (passcode, password or numpad pattern).
+
+### About
+![About](docs/screenshots/07-about.png)
+The round **?** button in the header opens this card with the version, features, tips and your system details.
+
+### Languages and light theme
+![Japanese interface](docs/screenshots/08-japanese.png)
+Eleven interface languages; switching is instant and can be undone.
+
+![Light theme](docs/screenshots/09-light-theme.png)
 
 ## The interface
 
