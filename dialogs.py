@@ -91,6 +91,14 @@ html[data-mb-dialog] body { overflow: hidden; }
 .mb-about-table td:first-child { color: var(--mb-text-3, #6B7287); width: 38%; padding-right: 12px; }
 .mb-about-table td:last-child { color: var(--mb-text, #0F1424); word-break: break-word; }
 .mb-about-table tr:last-child td { border-bottom: 0; }
+.mb-upd-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.mb-upd-msg { font-size: 13px; color: var(--mb-text-2, #3A4157); flex: 1 1 220px; line-height: 1.45; }
+.mb-upd-msg.ok { color: #1E9E5A; font-weight: 600; } .mb-upd-msg.new { color: var(--mb-accent-text, #3730A3); font-weight: 700; } .mb-upd-msg.bad { color: #E5484D; }
+.mb-upd-notes { margin: 10px 0 0; padding: 10px 12px; border: 1px solid var(--mb-border, #E3E6EE); border-radius: 10px; background: var(--mb-surface-2, #F6F7FA);
+  font-size: 12.5px; line-height: 1.5; color: var(--mb-text-3, #6B7287); white-space: pre-wrap; max-height: 130px; overflow: auto; }
+.mb-upd-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+a.mb-modal-btn { display: inline-flex; align-items: center; text-decoration: none; }
+.mb-upd-fresh { animation: mbRise .28s ease both; }
 .mb-about-foot { font-size: 12px; color: var(--mb-text-3, #6B7287); text-align: center; padding: 8px 0 2px; }
 @media (max-width: 520px) { .mb-about-grid { grid-template-columns: 1fr; } .mb-modal-foot { flex-direction: column-reverse; }
   .mb-modal-btn { width: 100%; } }
@@ -179,8 +187,40 @@ DIALOG_JS = r"""
       +'<div class="mb-about-h">'+esc(A.h_features)+'</div><div class="mb-about-grid">'+cards+'</div>'
       +'<div class="mb-about-h">'+esc(A.h_tips)+'</div><table class="mb-about-table">'+tips+'</table>'
       +'<div class="mb-about-h">'+esc(A.h_system)+'</div><table class="mb-about-table">'+rows+'</table>'
+      +'<div class="mb-about-h">'+esc(A.u.h)+'</div><div class="mb-upd-row"><span class="mb-upd-msg" id="mb-upd-msg">'+esc(A.u.hint)+'</span>'
+      +'<button type="button" class="mb-modal-btn" id="mb-upd-btn">'+esc(A.u.check)+'</button></div><div id="mb-upd-out"></div>'
       +'<div class="mb-about-foot">'+esc(A.footer)+'</div>';
-    return open({title:A.title,html:html,icon:'i',wide:true,buttons:[{label:A.close,value:true,kind:'primary'}]});
+    var p=open({title:A.title,html:html,icon:'i',wide:true,buttons:[{label:A.close,value:true,kind:'primary'}]});
+    wireUpdates(A.u);
+    return p;
+  }
+  function safeUrl(u){ return typeof u==='string' && (u.indexOf('https://github.com/')===0 || u.indexOf('https://api.github.com/')===0) ? u : ''; }
+  function wireUpdates(U){
+    var btn=document.getElementById('mb-upd-btn'), msg=document.getElementById('mb-upd-msg'), out=document.getElementById('mb-upd-out');
+    if(!btn) return;
+    function say(t,cls){ msg.textContent=t; msg.className='mb-upd-msg'+(cls?' '+cls:''); }
+    btn.addEventListener('click',function(){
+      btn.disabled=true; out.textContent=''; say(U.checking);
+      var base=''; try{ base=((window.gradio_config&&window.gradio_config.root)||'').replace(/\/$/,''); }catch(e){}
+      fetch(base+'/mb-update/check',{credentials:'same-origin',cache:'no-store'}).then(function(r){ return r.json(); }).then(function(d){
+        btn.disabled=false; btn.textContent=U.again;
+        if(d.status==='current'){ say(U.current.replace('{}',d.current),'ok'); }
+        else if(d.status==='none'){ say(U.none); }
+        else if(d.status==='update'){
+          say(U.available.replace('{}',d.latest),'new');
+          var h='';
+          if(d.notes){ h+='<div class="mb-upd-notes mb-upd-fresh" data-no-i18n="1"></div>'; }
+          h+='<div class="mb-upd-actions mb-upd-fresh">';
+          if(safeUrl(d.download)) h+='<a class="mb-modal-btn primary" id="mb-upd-dl" target="_blank" rel="noopener noreferrer">'+esc(U.download)+'</a>';
+          if(safeUrl(d.page)) h+='<a class="mb-modal-btn" id="mb-upd-pg" target="_blank" rel="noopener noreferrer">'+esc(U.notes)+'</a>';
+          h+='</div><div class="mb-about-foot">'+esc(U.how)+'</div>';
+          out.innerHTML=h;
+          var dl=document.getElementById('mb-upd-dl'); if(dl) dl.href=safeUrl(d.download);
+          var pg=document.getElementById('mb-upd-pg'); if(pg) pg.href=safeUrl(d.page);
+          var nb=out.querySelector('.mb-upd-notes'); if(nb) nb.textContent=d.notes;
+        } else { say(d.reason==='rate'?U.rate:U.offline,'bad'); }
+      }).catch(function(){ btn.disabled=false; say(U.offline,'bad'); });
+    });
   }
   window.mbDialog={open:open,confirm:confirm,about:about,esc:esc};
 })();
@@ -235,6 +275,13 @@ def about_payload(data_dir: str = '') -> dict:
         'system': _system_rows(data_dir),
         'footer': f'Made by {APP_CREDIT} · MIT licence',
         'close': 'Close',
+        'u': {'h': 'Updates', 'check': 'Check for updates', 'again': 'Check again', 'checking': 'Checking…',
+              'hint': 'Only runs when you press the button. Nothing is sent except a normal request to GitHub.',
+              'current': "You're up to date (v{}).", 'available': 'Version {} is available.', 'none': 'No releases have been published yet.',
+              'download': 'Download update', 'notes': 'Release notes',
+              'how': 'Extract the zip over your Model Breeder folder. Your models and settings stay in place.',
+              'offline': "Couldn't reach GitHub. Check your internet connection.",
+              'rate': 'GitHub is limiting requests right now. Try again in a few minutes.'},
     }
 
 

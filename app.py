@@ -75,6 +75,7 @@ import engine
 import guards
 import security
 import dialogs
+import updates
 import i18n
 from typing import Optional
 import settings
@@ -2782,7 +2783,7 @@ def main():
     warmup.start_thread(log=logger.info)     # background: import diffusers etc. while the splash is showing
     demo.queue(default_concurrency_limit=4).launch(
         head=settings.head_html() + security.head_html() + dialogs.head_html(str(DATA_DIR)) + i18n.head_html() + splash.head_html(),
-        app_kwargs={'middleware': [Middleware(security.LockGate, lock=LOCK)]},
+        app_kwargs={'middleware': [Middleware(security.LockGate, lock=LOCK), Middleware(updates.UpdateRoute)]},
         share=args.share or in_colab,
         server_name=server_name,
         server_port=args.port,          # None -> Gradio picks the first free port from 7860

@@ -490,6 +490,7 @@ off the lock needs the current secret. Wrong guesses cause longer and longer wai
   `i18n_data.txt` (one English text per line, then the ten translations, separated by ` ¦ `; `{}` marks a value).
 - **About (?)** in the header opens a card with version, features, tips and your system (Python, GPU, PyTorch, workspace). Name,
   version and credit are constants at the top of `dialogs.py`.
+- **Check for updates** (in About): press the button and the app asks GitHub Releases whether a newer version exists. If so it shows the version, the release notes and a **Download update** button (the release's zip). Nothing is checked unless you press it, and nothing is installed for you: extract the zip over your folder; `model_breeder_data` (your models and settings) is kept.
 - **Quit app** and file deletion use an in-app confirmation dialog (Esc cancels) instead of the browser's own pop-up.
 - **Library → Delete files** removes models, LoRAs, VAEs, merges, quantized files or images from the workspace after a confirmation
   that lists them. Only files directly inside the workspace folders can be deleted (no sub-folders, links or README), and not while a job runs.
@@ -530,3 +531,10 @@ Model Breeder is released under the MIT licence (see `LICENSE`), © 2026 Paradis
 [Gradio](https://gradio.app), [PyTorch](https://pytorch.org), [diffusers](https://github.com/huggingface/diffusers),
 [transformers](https://github.com/huggingface/transformers) and [safetensors](https://github.com/huggingface/safetensors),
 each under its own licence. Stable Diffusion and other model names belong to their owners.
+
+## For maintainers: publishing an update
+
+1. Raise `APP_VERSION` in `dialogs.py` (for example `'2.1'`) and add the changes to `CHANGELOG.md`.
+2. On GitHub: Releases → Draft a new release → tag it with the same number (`v2.1`), paste the notes, optionally attach your own zip
+   (otherwise GitHub's automatic source zip is offered), and publish. Pre-releases are included in the check.
+3. Users who press **Check for updates** in About now see the new version. The repository checked is `UPDATE_REPO` in `updates.py`.
