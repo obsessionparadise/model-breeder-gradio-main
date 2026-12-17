@@ -8,6 +8,11 @@
   <img alt="visitors" src="https://api.visitorbadge.io/api/visitors?path=YOUR_USERNAME%2Fmodel-breeder&label=visitors&countColor=%236d5efc&style=flat">
 </p>
 
+<p align="center">
+  <a href="../../archive/refs/heads/main.zip"><img alt="Download ZIP" src="https://img.shields.io/badge/%E2%AC%87%20Download%20ZIP-latest%20version-6d5efc?style=for-the-badge"></a>
+  <a href="../../releases/latest"><img alt="Releases" src="https://img.shields.io/badge/Releases-v2.0%20beta-f5a524?style=for-the-badge"></a>
+</p>
+
 Merge Stable Diffusion checkpoints, bake LoRAs and VAEs, inspect recipe metadata and
 generate images — from a local web UI. Streaming, NaN-safe, OOM-guarded and cancellable.
 Works with SD1.5, SDXL, Z-Image Turbo, Krea 2 and (experimentally) Anima. Runs on
