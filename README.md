@@ -531,10 +531,3 @@ Model Breeder is released under the MIT licence (see `LICENSE`), © 2026 Paradis
 [Gradio](https://gradio.app), [PyTorch](https://pytorch.org), [diffusers](https://github.com/huggingface/diffusers),
 [transformers](https://github.com/huggingface/transformers) and [safetensors](https://github.com/huggingface/safetensors),
 each under its own licence. Stable Diffusion and other model names belong to their owners.
-
-## For maintainers: publishing an update
-
-1. Raise `APP_VERSION` in `dialogs.py` (for example `'2.2'`) and add the changes to `CHANGELOG.md`.
-2. On GitHub: Releases → Draft a new release → tag it with the same number (`v2.2`), paste the notes, optionally attach your own zip
-   (otherwise GitHub's automatic source zip is offered), and publish. Pre-releases are included in the check.
-3. Users who press **Check for updates** in About now see the new version and can install it with **Update now**. The release zip must contain `app.py`, `dialogs.py`, `updates.py` and `requirements.txt` (GitHub's automatic source zip does). The repository checked is `UPDATE_REPO` in `updates.py`.
