@@ -43,6 +43,9 @@ Thumbs.db
 # Gradio
 gradio_cached_examples/
 
+# Download hub: saved API keys must never be committed
+api_keys.json
+
 # Runtime state
 logs/
 model_breeder_data/logs/
@@ -54,3 +57,4 @@ model_breeder_data/cache/
 
 # Updater work folder (downloads and backups)
 .update/
+*.lnk

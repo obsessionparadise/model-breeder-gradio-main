@@ -3,7 +3,7 @@ rem ===========================================================================
 rem Model Breeder - Windows launcher
 rem
 rem Deliberately tiny and free of multi-line blocks: it only finds a suitable
-rem Python and runs launcher.py, which creates the virtual environment,
+rem Python and runs tools\launcher.py, which creates the virtual environment,
 rem installs the dependencies and starts the app. Change settings in
 rem webui-user.bat, not here.
 rem
@@ -12,6 +12,9 @@ rem   webui.bat --reinstall      force a dependency reinstall
 rem   webui.bat --skip-venv      use the current Python instead of a venv
 rem   webui.bat --doctor         check this PC and say what to fix
 rem   webui.bat --test           run the self-tests
+rem   webui.bat --check          system check only (same as check-system.bat)
+rem   webui.bat --skip-check     skip the automatic check before the first install
+rem   webui.bat --shortcuts      (re)create the icon shortcuts
 rem ===========================================================================
 setlocal EnableExtensions DisableDelayedExpansion
 chcp 65001 >nul 2>&1
@@ -26,10 +29,11 @@ echo ############################################################
 
 if exist "webui-user.bat" call "webui-user.bat"
 
-if not exist "launcher.py" goto :incomplete
-if not exist "app.py" goto :incomplete
+if not exist "tools\launcher.py" goto :incomplete
+if not exist "tools\check_system.py" goto :incomplete
+if not exist "core\app.py" goto :incomplete
 if not exist "requirements.txt" goto :incomplete
-if not exist "setup_workspace.py" goto :incomplete
+if not exist "core\setup_workspace.py" goto :incomplete
 
 rem ---- find a working Python 3.11 or newer (the Microsoft Store stub fails the test and is skipped) ----
 if defined PYTHON goto :have_python
@@ -54,7 +58,7 @@ exit /b %errorlevel%
 if errorlevel 1 goto :bad_python
 echo Folder:  "%CD%"
 echo.
-%PYTHON% launcher.py %*
+%PYTHON% tools\launcher.py %*
 set "RC=%errorlevel%"
 if "%RC%"=="0" goto :done
 echo.

@@ -22,6 +22,8 @@ for arg in "$@"; do
         --skip-venv) SKIP_VENV_FLAG=1 ;;
         --doctor) DOCTOR_FLAG=1 ;;
         --test) TEST_FLAG=1 ;;
+        --check) CHECK_FLAG=1 ;;
+        --skip-check) SKIP_CHECK_FLAG=1 ;;
         *) EXTRA_ARGS+=("$arg") ;;
     esac
 done
@@ -65,7 +67,7 @@ echo "Workdir: $(pwd)"
 # environment before failing on the exact same missing file. Both
 # reproduced directly before adding this check.
 MISSING=()
-for f in requirements.txt app.py setup_workspace.py; do
+for f in requirements.txt core/app.py core/setup_workspace.py tools/check_system.py; do
     [[ -f "$f" ]] || MISSING+=("$f")
 done
 if [[ ${#MISSING[@]} -gt 0 ]]; then
@@ -75,6 +77,21 @@ if [[ ${#MISSING[@]} -gt 0 ]]; then
     echo "       individual files, and that you're running this script"
     echo "       from inside that folder."
     exit 1
+fi
+
+# ---- system check — before anything is created or downloaded ---------------
+# Runs on its own (check-system.sh / --check), and automatically before the first install.
+if [[ "${CHECK_FLAG:-0}" == "1" ]]; then
+    exec "$PYTHON" tools/check_system.py --save
+fi
+if [[ "${SKIP_CHECK_FLAG:-0}" != "1" && ( ! -d "$VENV_DIR" || "$FORCE_REINSTALL_FLAG" == "1" ) ]]; then
+    echo "Checking this computer before anything is downloaded..."
+    if ! "$PYTHON" tools/check_system.py --gate; then
+        echo ""
+        echo "Installation stopped: fix the problem(s) above and start again."
+        echo "(./check-system.sh shows the full report; --skip-check ignores this check.)"
+        exit 1
+    fi
 fi
 
 # ---- virtual environment ---------------------------------------------
@@ -155,14 +172,14 @@ else
 fi
 
 # ---- workspace folders --------------------------------------------------
-"$PYTHON" setup_workspace.py
+"$PYTHON" core/setup_workspace.py
 
 # ---- diagnostics (same flags as webui.bat) -------------------------------
 if [[ "${DOCTOR_FLAG:-0}" == "1" ]]; then
-    exec "$PYTHON" doctor.py
+    exec "$PYTHON" core/doctor.py
 fi
 if [[ "${TEST_FLAG:-0}" == "1" ]]; then
-    exec "$PYTHON" -m unittest discover -s tests -v
+    cd core && exec "$PYTHON" -m unittest discover -s tests -v
 fi
 
 # ---- COMMANDLINE_ARGS: split like a shell would (quotes honoured) ----------
@@ -195,7 +212,7 @@ echo "############################################################"
 # no extra arguments. Checking the length first avoids the ambiguity
 # entirely rather than assuming a bash version this script doesn't control.
 if [[ ${#FINAL_ARGS[@]} -gt 0 ]]; then
-    exec "$PYTHON" app.py "${FINAL_ARGS[@]}"
+    exec "$PYTHON" core/app.py "${FINAL_ARGS[@]}"
 else
-    exec "$PYTHON" app.py
+    exec "$PYTHON" core/app.py
 fi
