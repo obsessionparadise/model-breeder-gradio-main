@@ -5,6 +5,7 @@
 </p>
 
 <p align="center">
+  <a href="../../archive/refs/heads/main.zip"><img alt="Download ZIP" src="https://img.shields.io/badge/%E2%AC%87%20Download%20ZIP-latest%20version-6d5efc?style=for-the-badge"></a>
   <a href="../../releases"><img alt="Releases" src="https://img.shields.io/badge/Releases-v3.5%20beta-f5a524?style=for-the-badge"></a>
   <a href="../../releases"><img alt="Total downloads" src="https://img.shields.io/github/downloads/obsessionparadise/model-breeder-gradio-main/total?style=for-the-badge&label=downloads&color=6d5efc"></a>
 </p>
